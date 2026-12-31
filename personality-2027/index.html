@@ -274,7 +274,7 @@ $('shareBtn').onclick=async()=>{
 const cv=$('sky'),ctx=cv.getContext('2d');
 let W,H,sparks=[],letters=[];
 const stars=Array.from({length:150},()=>[Math.random(),Math.random()*.85,Math.random()*6,Math.random()<.12?2.6:1.4]);
-const dust=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,v:.00012+Math.random()*.00035,sw:Math.random()*6}));
+const dust=Array.from({length:20},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*.9,v:.00008+Math.random()*.0002,sw:Math.random()*6}));
 let meteors=[],nextMeteor=performance.now()+2600,nextFar=performance.now()+4200;
 function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
@@ -553,18 +553,18 @@ function frame(now){
   // 金色星尘缓缓上浮
   for(const d of dust){d.y-=d.v;if(d.y<-.02){d.y=1.02;d.x=Math.random()}
     const dx=d.x*W+Math.sin(now/1600+d.sw)*14,dy=d.y*H;
-    const gr=ctx.createRadialGradient(dx,dy,0,dx,dy,d.r*4);
-    gr.addColorStop(0,'rgba(255,210,122,.5)');gr.addColorStop(1,'rgba(255,210,122,0)');
-    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(dx,dy,d.r*4,0,7);ctx.fill()}
+    const gr=ctx.createRadialGradient(dx,dy,0,dx,dy,d.r*2.6);
+    gr.addColorStop(0,'rgba(255,210,122,.32)');gr.addColorStop(1,'rgba(255,210,122,0)');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(dx,dy,d.r*2.6,0,7);ctx.fill()}
   // 流星
   if(now>nextMeteor&&!matchMedia('(prefers-reduced-motion: reduce)').matches){meteors.push({x:W*(.35+Math.random()*.6),y:H*Math.random()*.3,vx:-(5+Math.random()*4),vy:2.6+Math.random()*1.6,life:1});nextMeteor=now+5200+Math.random()*6500}
   meteors=meteors.filter(m=>m.life>0);
   for(const m of meteors){m.x+=m.vx;m.y+=m.vy;m.life-=.016;
     const gr=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*16,m.y-m.vy*16);
-    gr.addColorStop(0,`rgba(255,240,200,${.85*m.life})`);gr.addColorStop(1,'rgba(255,240,200,0)');
+    gr.addColorStop(0,`rgba(255,240,200,${.55*m.life})`);gr.addColorStop(1,'rgba(255,240,200,0)');
     ctx.strokeStyle=gr;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.vx*16,m.y-m.vy*16);ctx.stroke()}
   // 远处偶尔一朵小烟花
-  if(now>nextFar){boom(W*(.12+Math.random()*.76),H*(.12+Math.random()*.3));nextFar=now+5200+Math.random()*5200}
+  if(now>nextFar){boom(W*(.12+Math.random()*.76),H*(.12+Math.random()*.3));nextFar=now+9000+Math.random()*7000}
   updateSparks();
   for(const p of letters){
     p.t++;
